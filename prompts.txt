@@ -1,0 +1,94 @@
+Project: Ekantipur Web Scraping – Audio Bee Practical Test
+Tool: Cursor (AI-assisted coding)
+
+============================================================
+PROMPTS USED DURING DEVELOPMENT
+============================================================
+
+1. PROJECT SKELETON
+   Prompt:
+   "Create a Python Playwright sync_playwright script skeleton that launches
+   Chromium headless, creates a browser context with a desktop user agent
+   and ne-NP locale, opens a new page, and saves a dict to output.json
+   using json.dump with ensure_ascii=False."
+
+------------------------------------------------------------
+
+2. ENTERTAINMENT NEWS EXTRACTION
+   Prompt:
+   "I am scraping https://ekantipur.com/entertainment with Playwright Python.
+   Here is one article card's HTML:
+
+   <div class='category'>
+     <div class='category-inner-wrapper'>
+       <div class='category-description'>
+         <h2><a href='...'>Article title here</a></h2>
+         <div class='author-name'><p><a href='...'>Author name</a></p></div>
+       </div>
+       <div class='category-image'>
+         <a href='...'><figure><img src='https://...' alt='...'></figure></a>
+       </div>
+     </div>
+   </div>
+
+   Write a function extract_entertainment_news(page) that:
+   - Navigates to the entertainment URL
+   - Waits for div.category using wait_for_selector
+   - Loops through the first 5 cards
+   - Extracts title from div.category-description h2 a
+   - Extracts image from div.category-image img (check data-src before src)
+   - Extracts author from div.author-name a (return None if missing)
+   - Sets category to 'मनोरञ्जन' as default
+   - Returns a list of dicts"
+
+------------------------------------------------------------
+
+3. LAZY IMAGE LOADING FIX
+   Prompt:
+   "Some images on ekantipur.com use data-src instead of src for lazy
+   loading. Update the image extraction to check data-src first, then
+   fall back to src. Also write a make_absolute(url) helper that prepends
+   https://ekantipur.com to any URL that starts with '/'."
+
+------------------------------------------------------------
+
+4. CARTOON SECTION EXTRACTION
+   Prompt:
+   "Write a function extract_cartoon(page) for Playwright Python that:
+   - Navigates to https://ekantipur.com
+   - Waits 2 seconds for dynamic content to render
+   - Finds the cartoon section using wait_for_selector with
+     [class*='cartoon'], [class*='vyang'], [class*='Cartoon']
+   - Extracts title from the first matching h2, h3, h4, .title, .caption, or a
+   - Extracts image URL (check data-src before src)
+   - Extracts author from .author, .byline, .cartoonist, or .author-name a
+   - Returns None for any missing field
+   - Wraps everything in try/except and returns empty fields on failure"
+
+------------------------------------------------------------
+
+5. ERROR HANDLING PER CARD
+   Prompt:
+   "Wrap the body of my card extraction loop in a try/except block so that
+   if one card raises an exception, the loop prints a warning and continues
+   to the next card instead of stopping the whole script."
+
+------------------------------------------------------------
+
+6. MODULAR REFACTOR + COMMENTS
+   Prompt:
+   "Refactor my scraper into three functions: extract_entertainment_news,
+   extract_cartoon, and save_output. Each function should do one thing only.
+   Add inline comments that describe what each line does — not why or how
+   to use it, just what it does."
+
+============================================================
+HOW CURSOR WAS USED
+============================================================
+- Prompts were written after manually inspecting the live site with
+  browser DevTools (F12) to find real class names first.
+- Each prompt was sent one at a time for a single task only.
+- Cursor Tab autocomplete was used for variable names and method calls.
+- Ctrl+K inline edit was used to add try/except blocks to existing functions.
+- Output was tested incrementally with print() after each function was added.
+- Selectors were verified against actual HTML before being used in prompts.
